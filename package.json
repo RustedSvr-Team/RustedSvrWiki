@@ -1,0 +1,45 @@
+{
+    "name": "RTS-Svr-Wiki",
+    "version": "0.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "astro dev",
+        "start": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro"
+    },
+    "dependencies": {
+        "@astrojs/markdown-remark": "^7.3.0",
+        "@astrojs/sitemap": "^3.7.4",
+        "@astrojs/starlight": "^0.42.0",
+        "@astrojs/starlight-docsearch": "^0.8.0",
+        "@astrojs/starlight-tailwind": "^5.0.0",
+        "@astrojs/vue": "^7.0.2",
+        "@tailwindcss/vite": "^4.3.3",
+        "astro": "^7.3.1",
+        "astro-mermaid": "^2.1.0",
+        "mermaid": "^11.17.2",
+        "sharp": "^0.35.4",
+        "starlight-docsearch-typesense": "^1.0.1",
+        "starlight-image-zoom": "^0.15.0",
+        "starlight-sidebar-topics": "^0.8.0",
+        "vue": "^3.5.42"
+    },
+    "devDependencies": {
+        "@vite-pwa/astro": "^1.2.0",
+        "daisyui": "^5.7.28",
+        "oxfmt": "^0.64.0",
+        "starlight-contributor-list": "^0.4.0",
+        "starlight-links-validator": "^0.25.3",
+        "starlight-scroll-to-top": "^1.0.1",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^7.0.2",
+        "vite-plugin-compression": "^0.5.1",
+        "workbox-window": "^7.4.1"
+    },
+    "engines": {
+        "node": ">=18.0"
+    },
+    "packageManager": "pnpm@11.21.0+sha512.521705bce689924eac72f5a3587122f362689ef6571e55ba80076fd637c11132ecffada26fad4ea79c485bfddbfd3d5a2a5b05805a77e893de71ec8a6cca3bb1"
+}

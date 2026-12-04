@@ -1,0 +1,75 @@
+---
+import StarlightHead from "@astrojs/starlight/components/Head.astro";
+
+---
+
+{/* import { pwaInfo } from "virtual:pwa-info";
+
+<script>
+  import { registerSW } from "virtual:pwa-register";
+   每10分钟检查一次更新，页面将自动刷新
+  const intervalMS = 10 * 60 * 1000;
+  const updateSW = registerSW({
+    immediate: true,
+    onRegisteredSW(swUrl, r) {
+      console.log("SW registered: ", swUrl);
+      r && setInterval(async () => {
+        if (r.installing || !navigator) return;
+        if ("connection" in navigator && !navigator.onLine) return;
+        const resp = await fetch(swUrl, {
+          cache: "no-store",
+          headers: {
+            cache: "no-store",
+            "cache-control": "no-cache",
+          },
+        });
+        if (resp?.status === 200) await r.update();
+      }, intervalMS);
+    },
+    onOfflineReady() {
+      console.log("PWA application ready to work offline");
+    },
+  });
+</script>
+
+<script is:inline type="module">
+await import("/pagefind/pagefind-highlight.js");
+new PagefindHighlight({
+  highlightParam: "highlight",
+  addStyles: false,
+  markOptions: {
+    className: "pagefind-highlight",
+    exclude: ["[data-pagefind-ignore]", "[data-pagefind-ignore] *"],
+    accuracy: {
+      value: "complementary",
+     limiters: [",", "", ".", ":"],
+    },
+    acrossElements: true,
+    synonyms: {
+      1: "one",
+      2: "two",
+    },
+  },
+});
+</script>
+
+{pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+
+*/}
+<StarlightHead>
+  <slot />
+</StarlightHead>
+
+{/*
+<style is:global>
+.swup-progress-bar {
+  background: linear-gradient(
+    to bottom,
+    var(--sl-color-accent),
+    var(--sl-color-accent-high),
+    var(--sl-color-accent)
+  );
+  height: 5px;
+}
+</style>
+*/}

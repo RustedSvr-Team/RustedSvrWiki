@@ -1,0 +1,39 @@
+---
+title: 服务端目录结构
+sidebar_position: 3
+---
+
+import { FileTree } from "@astrojs/starlight/components";
+
+拿到服务端之后，解压出来会看到一堆文件和文件夹。刚接触的时候可能会有点懵，不知道哪个是干嘛的。这一章帮你捋清楚。
+
+下面以 **RW-HPS 原版** 为例，拆解一下它的目录结构：
+
+<FileTree>
+
+- data/
+  - cache/ —— 缓存文件，一般不用管
+  - gameData/ —— 服务端运行必需的数据文件
+  - libs/ —— 依赖库，不用动
+  - log/ —— 运行日志，出问题先看这里
+  - maps/ —— 放自定义地图文件（`.tmx`）
+  - mods/ —— 放模组包
+  - player/ —— 玩家行为记录与对局信息
+  - plugins/ —— 放插件 `.jar` 文件，装插件就是扔这里
+  - replays/ —— 对局回放文件
+  - saves/ —— （具体用途暂不明确，常见于部分分支中）
+  - Config.json —— 服务端主配置文件
+  - ConfigServer.json —— Server 模式的配置
+  - GameModularReusableClass.bin —— 运行必需，别动
+  - RelayConfig.json —— Relay 模式配置（本教程暂不涉及）
+  - Settings.bin —— 运行必需，别动
+- Server-All.jar —— 服务端核心程序
+- start.bat —— Windows 启动脚本
+
+</FileTree>
+
+大多数基于 RW-HPS 的分支核心，目录结构都跟这个差不多，顶多是多几个下游分支自己加的配置文件。
+
+:::tip
+如果你发现自己的服务端目录里比上面多了一些文件夹或文件，不用慌——那大概率是某个插件自己创建的（比如某些列表插件会生成额外的配置目录），不影响服务端本身运行。
+:::

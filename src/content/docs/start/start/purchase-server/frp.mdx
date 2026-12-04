@@ -1,0 +1,79 @@
+---
+title: 搭建内网穿透 (frp)
+---
+
+:::danger[本文需要优化]
+本文档目前处于雏形编写阶段，全程由作者单人维护撰写，难以对全部内容做到精细化打磨。因此前期文档为完善内容，引用了部分网络公开资料作为补充，阅读过程中可能出现行文转折生硬、段落逻辑割裂等问题。
+
+阅读时建议自行梳理内容逻辑，同时作者正在持续对全文内容进行校对、改写与统一润色优化。
+:::
+
+搭建内网穿透 (frp)属于 **通用技术流程**，不受游戏品类限制，与 Minecraft Java 版服务器的 **搭建内网穿透 (frp)步骤** 基本一致。
+
+所以我引用了来自 [NitWikit 笨蛋 MC 开服教程](https://nitwikit.8aka.org) 的部分链接。你可跳转至对应页面阅读完成后，返回本教程继续后续步骤。
+
+[搭建内网穿透 (frp)](https://nitwikit.8aka.org/general/process/deploy/frp/)
+
+:::tip[关键适配提示]
+网络上也有公网ip为windows系统自建教程，请善用搜索~ [Windows服务器上部署使用frp内网穿透服务（frps） - 王瑶的文章 - 知乎](https://zhuanlan.zhihu.com/p/18289562296)
+:::
+
+:::tip[关键适配提示]
+在进行到 客户端配置 内容时请注意，在设置隧道`type`时，要把tcp udp和示例一样设置，不能只挑一个。
+
+设置 `localPort` 时与你 `RW-HPS` 的port 要求完全一致，`tcp` `udp` 设置一致。
+
+设置 `remotePort` 时与 `localPort` 一致即可。`tcp` `udp` 设置一致。
+
+举个例子
+```bash
+serverAddr = "x.x.x.x"
+serverPort = 7000 #
+
+log.to = "/var/log/frpc.log"
+log.level = "info"
+log.maxDays = 3
+
+auth.token = "example"
+
+[[proxies]]
+name = "rtstcp"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 5123
+remotePort = 5123
+
+[[proxies]]
+name = "rtsudp"
+type = "udp"
+localIP = "127.0.0.1"
+localPort = 5123
+remotePort = 5123
+```
+:::
+
+:::tip[关键适配提示]
+铁锈战争RTS服务端暂不支持 Proxy Protocol 协议，没有对应插件与底层适配，配置 FRP 时直接跳过 Proxy Protocol 相关配置步骤即可。
+:::
+
+### 联机使用方法
+
+在你已经自建完毕frp
+
+那么你的服务器IP格式为：
+
+`穿透IP:隧道端口`
+
+拿到 公网ip，例如:`11.114.114.133`
+
+如果你的服务器端口以及内网穿透远程端口为 `5123`
+
+那么你的服务器IP为：
+
+`11.114.114.133:5123`
+
+打开铁锈战争客户端→多人游戏，在 `Direct Join` 地址输入框填写该地址，点击 `Join` 按钮即可进入服务器联机游玩。
+
+![](_assets/客户端参2.png)
+
+现在你已成功进入服务器！
